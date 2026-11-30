@@ -24,7 +24,7 @@ const BlogSection = lazy(() => import('./components/home/BlogSection'))
 const BookShowcase = lazy(() => import('./components/home/BookShowcase'))
 
 
-const DEFAULT_PAGE_TITLE = 'Dr. Rajesh Pathak MD | Best Homeopathy Doctor in Surat'
+const DEFAULT_PAGE_TITLE = 'Dr. Rajesh Pathak MD | Classical Homeopath in Surat'
 const BOOK_PAGE_TITLE = 'Homoeopathic Rx On Single Symptom (Vol. 1) | Dr. Rajesh Pathak MD'
 
 const TAB_TO_PATH = {
