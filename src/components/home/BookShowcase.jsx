@@ -163,7 +163,7 @@ export default function BookShowcase({ isStandalone = false, onOpenStandalone })
                   src="/images/books/book-mockup-mobile.jpg"
                   alt="Dr. Rajesh Pathak Publications — Homoeopathy Rx On Single Symptom Paperback Edition Studio Showcase"
                   loading="eager"
-                  fetchPriority="high"
+                  fetchpriority="high"
                   decoding="async"
                   className="w-full h-auto block object-cover"
                 />
@@ -172,18 +172,18 @@ export default function BookShowcase({ isStandalone = false, onOpenStandalone })
           )}
 
           {/* Direct Purchase via WhatsApp Bar */}
-          <div className="mt-5 sm:mt-6 flex flex-col md:flex-row items-center justify-between gap-4 px-2 sm:px-3 pt-4 border-t border-white/10">
-            <div className="text-center md:text-left">
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 uppercase tracking-wider">
-                  <BookOpen className="w-4 h-4" />
+          <div className="mt-5 sm:mt-6 flex flex-col xl:flex-row items-center justify-between gap-4 sm:gap-5 px-2 sm:px-3 pt-4 border-t border-white/10">
+            <div className="text-center xl:text-left flex-1 min-w-0">
+              <div className="flex flex-wrap items-center justify-center xl:justify-start gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 uppercase tracking-wider whitespace-nowrap">
+                  <BookOpen className="w-4 h-4 flex-shrink-0" />
                   Direct Paperback Order • Author Desk
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">
+                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 whitespace-nowrap">
                   {BOOK_PRICE} • {BOOK_DELIVERY}
                 </span>
               </div>
-              <p className="text-sm sm:text-base text-gray-100 font-semibold mt-1">
+              <p className="text-sm sm:text-base text-gray-100 font-semibold mt-1.5">
                 Printed Paperback Edition — {BOOK_PRICE} with {BOOK_DELIVERY} (All India)
               </p>
               <p className="text-xs text-emerald-300/90 mt-0.5">
@@ -191,12 +191,12 @@ export default function BookShowcase({ isStandalone = false, onOpenStandalone })
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full xl:w-auto flex-shrink-0">
               <a
                 href={BOOK_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl shadow-[#25D366]/30 border-2 border-white/25 transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl shadow-[#25D366]/30 border-2 border-white/25 transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
               >
                 <WhatsAppIcon className="w-6 h-6 flex-shrink-0" />
                 <span>Order Paperback on WhatsApp — {BOOK_PRICE}</span>
