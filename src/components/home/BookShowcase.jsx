@@ -14,6 +14,8 @@ import Book3DViewer from './Book3DViewer'
 import {
   SITE_URL,
   BOOK_PAGE_PATH,
+  BOOK_PRICE,
+  BOOK_DELIVERY,
   BOOK_WHATSAPP_URL,
   PHONE_PRIMARY,
   PHONE_PRIMARY_DISPLAY
@@ -172,15 +174,20 @@ export default function BookShowcase({ isStandalone = false, onOpenStandalone })
           {/* Direct Purchase via WhatsApp Bar */}
           <div className="mt-5 sm:mt-6 flex flex-col md:flex-row items-center justify-between gap-4 px-2 sm:px-3 pt-4 border-t border-white/10">
             <div className="text-center md:text-left">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 uppercase tracking-wider">
-                <BookOpen className="w-4 h-4" />
-                Direct Paperback Order • Author & Clinic Desk
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 uppercase tracking-wider">
+                  <BookOpen className="w-4 h-4" />
+                  Direct Paperback Order • Author Desk
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">
+                  {BOOK_PRICE} • {BOOK_DELIVERY}
+                </span>
               </div>
-              <p className="text-sm sm:text-base text-gray-100 font-semibold mt-0.5">
-                Order your printed Paperback copy directly on WhatsApp
+              <p className="text-sm sm:text-base text-gray-100 font-semibold mt-1">
+                Printed Paperback Edition — {BOOK_PRICE} with {BOOK_DELIVERY} (All India)
               </p>
               <p className="text-xs text-emerald-300/90 mt-0.5">
-                Tap the WhatsApp button to request pricing and pan-India delivery directly from Dr. Rajesh Pathak Publications.
+                Tap WhatsApp to confirm your delivery address directly with Dr. Rajesh Pathak Publications.
               </p>
             </div>
 
@@ -192,7 +199,7 @@ export default function BookShowcase({ isStandalone = false, onOpenStandalone })
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm sm:text-base rounded-2xl shadow-xl shadow-[#25D366]/30 border-2 border-white/25 transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
               >
                 <WhatsAppIcon className="w-6 h-6 flex-shrink-0" />
-                <span>Order Paperback on WhatsApp</span>
+                <span>Order Paperback on WhatsApp — {BOOK_PRICE}</span>
               </a>
 
               <div className="flex items-center gap-2.5 w-full sm:w-auto">

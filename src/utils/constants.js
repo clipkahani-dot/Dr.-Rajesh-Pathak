@@ -14,7 +14,9 @@ export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
 // ── Book Self Order WhatsApp & Direct Link ──
 export const SITE_URL = 'https://drrajeshpathak.com'
 export const BOOK_PAGE_PATH = '/book'
-export const BOOK_WHATSAPP_MESSAGE = 'Hello Dr. Rajesh Pathak Sir, I would like to order the Paperback Edition of "Homoeopathic Rx on Single Symptom (Vol. 1)". Please share price and delivery details.'
+export const BOOK_PRICE = '₹799'
+export const BOOK_DELIVERY = 'Free Delivery'
+export const BOOK_WHATSAPP_MESSAGE = 'Hello Dr. Rajesh Pathak Sir, I would like to order the Paperback Edition of "Homoeopathic Rx on Single Symptom (Vol. 1)" at ₹799 with Free Delivery. Please confirm order details.'
 export const BOOK_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(BOOK_WHATSAPP_MESSAGE)}`
 
 // ── Doctor Info ──
