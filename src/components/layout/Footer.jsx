@@ -181,6 +181,7 @@ export default function Footer({ setActiveTab }) {
               <li><button onClick={() => { if(setActiveTab) setActiveTab('about'); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-emerald-400 transition text-left font-semibold text-emerald-300">हमारे बारे में (About Us)</button></li>
               <li><button onClick={() => { if(setActiveTab) setActiveTab('services'); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-emerald-400 transition text-left">20 बीमारियों का उपचार (Services)</button></li>
               <li><button onClick={() => { if(setActiveTab) setActiveTab('blogs'); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-emerald-400 transition text-left font-semibold text-emerald-300">स्वास्थ्य ब्लॉग (Health Blogs)</button></li>
+              <li><button onClick={() => { if(setActiveTab) setActiveTab('books'); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-amber-300 transition text-left font-semibold text-amber-300">Book Self — Paperback Vol. 1</button></li>
               <li><button onClick={() => { if(setActiveTab) setActiveTab('process'); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-emerald-400 transition text-left">परामर्श प्रक्रिया (3-Step Process)</button></li>
               <li><button onClick={() => { if(setActiveTab) setActiveTab('team'); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-emerald-400 transition text-left">हमारी डॉक्टर टीम (Doctor Team)</button></li>
               <li><button onClick={() => { if(setActiveTab) setActiveTab('gallery'); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-emerald-400 transition text-left">फोटो व प्रमाण पत्र (Certificates)</button></li>
@@ -261,8 +262,13 @@ export default function Footer({ setActiveTab }) {
 
         </div>
 
+        {/* Medical & Telemedicine Compliance Disclaimer */}
+        <div className="mb-6 p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 text-[11px] text-gray-400 leading-relaxed text-center">
+          <strong className="text-gray-300">Medical &amp; Clinical Disclaimer:</strong> Classical homoeopathic consultations and health insights provided on this website are supportive, individualized clinical services and educational resources. Individual results may vary. Online consultation is intended for non-emergency situations and is not a substitute for emergency hospital or surgical care.
+        </div>
+
         {/* Bottom Copyright & Legal Links */}
-        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+        <div className="pt-6 border-t border-gray-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
           <div>
             © {new Date().getFullYear()} {DOCTOR_NAME} {DOCTOR_QUALIFICATION}. All rights reserved.
           </div>

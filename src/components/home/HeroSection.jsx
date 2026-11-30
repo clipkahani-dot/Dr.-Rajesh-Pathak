@@ -63,7 +63,7 @@ export default function HeroSection() {
 
             {/* Subtitle with Doctor's Transparent Message */}
             <p className="text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Consult with <strong className="text-gray-950 font-bold">{DOCTOR_NAME} ({DOCTOR_QUALIFICATION})</strong> & 10+ Expert Doctors team for Asthma, Diabetes, Arthritis, Cervical, Psoriasis, Cancer & <strong>20+ chronic conditions</strong> worldwide.
+              Consult with <strong className="text-gray-950 font-bold">{DOCTOR_NAME} ({DOCTOR_QUALIFICATION})</strong> & 10+ Expert Doctors team for Asthma, Diabetes, Arthritis, Cervical, Psoriasis, Supportive Care & <strong>20+ chronic conditions</strong> worldwide.
             </p>
 
             {/* Feature Checklist (Vibrant 4 Colors: Red, Gold, Blue, Green) */}
@@ -119,10 +119,10 @@ export default function HeroSection() {
             <div className="flex items-center justify-center lg:justify-start gap-6 pt-3 text-xs text-gray-600 font-medium">
               <span className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                <ShieldCheck className="w-4 h-4 text-emerald-700" /> 100% सुरक्षित एवं प्राकृतिक
+                <ShieldCheck className="w-4 h-4 text-emerald-700" /> सौम्य एवं प्राकृतिक देखभाल
               </span>
               <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-blue-700" /> समय की 100% बचत
+                <Clock className="w-4 h-4 text-blue-700" /> ऑनलाइन समय की बचत
               </span>
             </div>
 

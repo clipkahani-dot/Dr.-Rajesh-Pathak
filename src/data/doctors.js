@@ -11,7 +11,7 @@ export const doctors = [
     isLead: true,
     initials: 'RP',
     color: 'bg-primary-600',
-    specialties: ['Asthma', 'Arthritis', 'Cancer', 'Diabetes', 'Hypertension'],
+    specialties: ['Asthma', 'Arthritis', 'Supportive Care', 'Diabetes', 'Hypertension'],
   },
   {
     id: 2,

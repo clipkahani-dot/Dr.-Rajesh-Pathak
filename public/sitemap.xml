@@ -5,7 +5,7 @@
   <!-- 1. Main Homepage & Patient Portal -->
   <url>
     <loc>https://drrajeshpathak.com/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -42,6 +42,24 @@
       <image:loc>https://drrajeshpathak.com/images/gallery/vibrant-hospital-building.jpg</image:loc>
       <image:title>Vibrant Hospital Syska Plaza Bhestan Surat</image:title>
       <image:caption>Main Hospital for Classical Homeopathy in Surat</image:caption>
+    </image:image>
+  </url>
+
+  <!-- 2. Dedicated Book Self Panel (/book) -->
+  <url>
+    <loc>https://drrajeshpathak.com/book</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://drrajeshpathak.com/images/books/book-mockup-desktop-lg.jpg</image:loc>
+      <image:title>Homoeopathic Rx On Single Symptom Vol. 1 Paperback by Dr. Rajesh Pathak MD</image:title>
+      <image:caption>Clinical Desk Reference Series Paperback Edition — Organon Aphorism 153</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://drrajeshpathak.com/images/books/book-mockup-mobile.jpg</image:loc>
+      <image:title>Homoeopathic Rx On Single Symptom Paperback Launch Edition</image:title>
+      <image:caption>Official Paperback Edition by Dr. Rajesh Pathak Publications</image:caption>
     </image:image>
   </url>
 </urlset>

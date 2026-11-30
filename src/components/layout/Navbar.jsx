@@ -33,6 +33,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
     { id: 'home', nameEn: 'Home', nameHi: 'मुख्य' },
     { id: 'about', nameEn: 'About Doctor', nameHi: 'परिचय' },
     { id: 'services', nameEn: '20 Diseases', nameHi: '20 बीमारियां' },
+    { id: 'books', nameEn: 'Book Self', nameHi: 'Paperback' },
     { id: 'blogs', nameEn: 'Health Blogs', nameHi: 'स्वास्थ्य ब्लॉग' },
     { id: 'process', nameEn: 'Process', nameHi: 'प्रक्रिया' },
     { id: 'team', nameEn: 'Doctor Team', nameHi: 'टीम' },
@@ -116,7 +117,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
                 <ShieldCheck className="w-4 h-4 text-emerald-600 inline flex-shrink-0" />
               </div>
               <p className="text-[10px] text-emerald-800 font-bold tracking-tight mt-0.5 uppercase">
-                {DOCTOR_QUALIFICATION} • 18+ Yrs Exp. & 10+ Doctors Team
+                {DOCTOR_QUALIFICATION} • 18+ Yrs Exp.<span className="xl:hidden 2xl:inline"> &amp; 10+ Doctors Team</span>
               </p>
             </div>
           </button>
@@ -124,8 +125,8 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
 
 
-          {/* Desktop Navigation Tabs (Visible on Laptop & Desktop screens) */}
-          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-gray-50/90 p-1.5 rounded-2xl border border-gray-100 flex-shrink-0">
+          {/* Desktop Navigation Tabs (Visible on 1280px+ screens cleanly without clipping) */}
+          <div className="hidden xl:flex items-center gap-0.5 2xl:gap-1 bg-gray-50/90 p-1 2xl:p-1.5 rounded-2xl border border-gray-100 flex-shrink-0">
             {navTabs.map((tab) => {
               const isActive = activeTab === tab.id
               return (
@@ -133,14 +134,14 @@ export default function Navbar({ activeTab, setActiveTab }) {
                   key={tab.id}
                   type="button"
                   onClick={() => handleTabClick(tab.id)}
-                  className={`px-2 xl:px-2.5 py-1 rounded-xl text-xs font-semibold transition-all duration-200 flex flex-col items-center leading-tight cursor-pointer ${
+                  className={`px-1.5 2xl:px-2 py-1 rounded-xl text-xs font-semibold transition-all duration-200 flex flex-col items-center leading-tight cursor-pointer ${
                     isActive
                       ? 'bg-emerald-700 text-white shadow-sm scale-105'
                       : 'text-gray-700 hover:text-emerald-800 hover:bg-emerald-50/70'
                   }`}
                 >
-                  <span className="font-bold text-[11px] xl:text-[12px] whitespace-nowrap">{tab.nameEn}</span>
-                  <span className={`text-[9px] xl:text-[10px] font-hindi whitespace-nowrap ${isActive ? 'text-emerald-100' : 'text-gray-400'}`}>
+                  <span className="font-bold text-[10.5px] 2xl:text-[12px] whitespace-nowrap">{tab.nameEn}</span>
+                  <span className={`text-[8.5px] 2xl:text-[10px] font-hindi whitespace-nowrap ${isActive ? 'text-emerald-100' : 'text-gray-400'}`}>
                     ({tab.nameHi})
                   </span>
                 </button>
@@ -154,9 +155,9 @@ export default function Navbar({ activeTab, setActiveTab }) {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs sm:text-sm py-2 px-3 sm:px-3.5 rounded-xl shadow-md border border-amber-300 flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
+              className="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs 2xl:text-sm py-2 px-2.5 2xl:px-3.5 rounded-xl shadow-md border border-amber-300 flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
             >
-              <WhatsAppIcon className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4 flex-shrink-0" />
               <span>Book Appointment (₹500)</span>
             </a>
           </div>
@@ -166,7 +167,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-gray-700 hover:text-primary-700 hover:bg-gray-100 rounded-lg transition"
+            className="xl:hidden p-2 text-gray-700 hover:text-primary-700 hover:bg-gray-100 rounded-lg transition"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -180,7 +181,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden bg-white border-t border-gray-100 shadow-xl overflow-hidden"
+              className="xl:hidden bg-white border-t border-gray-100 shadow-xl overflow-hidden"
             >
 
               <div className="px-4 py-3 space-y-1.5">

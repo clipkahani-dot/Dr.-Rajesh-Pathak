@@ -38,7 +38,7 @@ export default function AboutDoctor() {
     },
     {
       title: '18+ वर्षों का अनुभव',
-      desc: 'Asthma, Arthritis, Cancer, Diabetes, Dyslipidemia, Thyroid & Hypertension में विशेषज्ञता',
+      desc: 'Asthma, Arthritis, Diabetes, Dyslipidemia, Thyroid, Hypertension & Chronic Supportive Care में विशेषज्ञता',
       icon: ShieldCheck
     },
     {

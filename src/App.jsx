@@ -21,19 +21,79 @@ const FAQ = lazy(() => import('./components/home/FAQ'))
 const ContactSection = lazy(() => import('./components/home/ContactSection'))
 const PrivacyPolicy = lazy(() => import('./components/home/PrivacyPolicy'))
 const BlogSection = lazy(() => import('./components/home/BlogSection'))
+const BookShowcase = lazy(() => import('./components/home/BookShowcase'))
 
+
+const DEFAULT_PAGE_TITLE = 'Dr. Rajesh Pathak MD | Best Homeopathy Doctor in Surat'
+const BOOK_PAGE_TITLE = 'Homoeopathic Rx On Single Symptom (Vol. 1) | Dr. Rajesh Pathak MD'
+
+const TAB_TO_PATH = {
+  home: '/',
+  about: '/about',
+  books: '/book',
+  services: '/services',
+  process: '/process',
+  team: '/team',
+  gallery: '/gallery',
+  reviews: '/reviews',
+  contact: '/contact',
+  blogs: '/blogs',
+  privacy: '/privacy',
+}
+
+function getTabFromLocation() {
+  if (typeof window === 'undefined') return 'home'
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/'
+  const params = new URLSearchParams(window.location.search)
+  const queryTab = (params.get('tab') || params.get('page') || '').toLowerCase()
+  const hash = window.location.hash.replace(/^#/, '').toLowerCase()
+
+  if (path === '/book' || path === '/books' || params.has('book') || queryTab === 'book' || queryTab === 'books' || hash === 'book' || hash === 'books') {
+    return 'books'
+  }
+  const matched = Object.entries(TAB_TO_PATH).find(([, route]) => route === path)
+  if (matched) return matched[0]
+  if (queryTab && TAB_TO_PATH[queryTab]) return queryTab
+  return 'home'
+}
 
 function App() {
-  const [activeTab, setActiveTab] = useState('home')
+  const [activeTab, setActiveTabState] = useState(getTabFromLocation)
 
-  // Smooth scroll to top when tab changes
+  const setActiveTab = (nextTab) => {
+    const resolved = TAB_TO_PATH[nextTab] ? nextTab : 'home'
+    setActiveTabState(resolved)
+    if (typeof window !== 'undefined') {
+      const targetPath = TAB_TO_PATH[resolved] || '/'
+      if (window.location.pathname !== targetPath || window.location.search || window.location.hash) {
+        window.history.pushState({ tab: resolved }, '', targetPath)
+      }
+    }
+  }
+
+  // Sync browser back/forward buttons
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveTabState(getTabFromLocation())
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  // Smooth scroll to top & sync document title + canonical URL when tab changes
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
+    document.title = activeTab === 'books' ? BOOK_PAGE_TITLE : DEFAULT_PAGE_TITLE
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) {
+      canonical.setAttribute('href', activeTab === 'books' ? 'https://drrajeshpathak.com/book' : 'https://drrajeshpathak.com/')
+    }
   }, [activeTab])
 
   const tabTitles = {
     home: { hi: 'मुख्य मरीज पैनल (Home Panel)', en: 'Patient Dashboard' },
     about: { hi: 'डॉ. राजेश पाठक परिचय, अस्पताल एवं योग्यता', en: 'About Us • Doctor Profile & Clinic' },
+    books: { hi: 'Book Self • Homoeopathic Rx on Single Symptom (Vol. 1)', en: 'Paperback Edition • 3D Preview, Full Wrap Cover & Direct WhatsApp Order' },
     services: { hi: 'सभी 20 बीमारियों का संपूर्ण विवरण', en: 'Our Services • All 20 Medical Specializations' },
     process: { hi: 'ऑनलाइन परामर्श एवं प्रिस्क्रिप्शन प्रक्रिया', en: 'Consultation Process • 3 Simple Steps' },
     team: { hi: '10+ विशेषज्ञ डॉक्टरों की समर्पित टीम', en: 'Medical Team & Academic Faculty' },
@@ -148,7 +208,12 @@ function App() {
                 <BlogSection setActiveTab={setActiveTab} />
               )}
 
-              {/* 10. PRIVACY POLICY TAB */}
+              {/* 10. BOOK TAB */}
+              {activeTab === 'books' && (
+                <BookShowcase isStandalone />
+              )}
+
+              {/* 11. PRIVACY POLICY TAB */}
               {activeTab === 'privacy' && (
                 <PrivacyPolicy setActiveTab={setActiveTab} />
               )}

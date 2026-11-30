@@ -22,6 +22,7 @@ import { lazy, Suspense } from 'react'
 import HeroSection from './HeroSection'
 import TrustBar from './TrustBar'
 import HowItWorks from './HowItWorks'
+import BookShowcase from './BookShowcase'
 
 const ClinicTimings = lazy(() => import('./ClinicTimings'))
 const ContactSection = lazy(() => import('./ContactSection'))
@@ -46,8 +47,11 @@ export default function HomeDashboard({ setActiveTab }) {
 
   return (
     <div className="space-y-0">
-      
-      {/* 1. Main Hero Panel */}
+
+      {/* 1. Book Self — Paperback Showcase First As Website Opens */}
+      <BookShowcase onOpenStandalone={() => setActiveTab('books')} />
+
+      {/* 2. Main Hero Panel */}
       <HeroSection />
 
       {/* 2. Trust Bar Metrics */}
