@@ -11,7 +11,7 @@ export const WHATSAPP_NUMBER = '919106947508'
 export const WHATSAPP_MESSAGE = 'नमस्ते डॉ. राजेश पाठक सर 🙏 मैं होम्योपैथिक परामर्श (Consultation) के लिए संपर्क कर रहा/रही हूँ।'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 
-// ── Book Self Order WhatsApp & Direct Link ──
+// ── Book Shelf Order WhatsApp & Direct Link ──
 export const SITE_URL = 'https://drrajeshpathak.com'
 export const BOOK_PAGE_PATH = '/book'
 export const BOOK_PRICE = '₹799'

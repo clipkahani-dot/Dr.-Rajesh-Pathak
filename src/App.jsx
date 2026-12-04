@@ -93,7 +93,7 @@ function App() {
   const tabTitles = {
     home: { hi: 'मुख्य मरीज पैनल (Home Panel)', en: 'Patient Dashboard' },
     about: { hi: 'डॉ. राजेश पाठक परिचय, अस्पताल एवं योग्यता', en: 'About Us • Doctor Profile & Clinic' },
-    books: { hi: 'Book Self • Homoeopathic Rx on Single Symptom (Vol. 1)', en: 'Paperback Edition • ₹799 with Free Delivery • 3D View & Direct WhatsApp Order' },
+    books: { hi: 'Book Shelf • Homoeopathic Rx on Single Symptom (Vol. 1)', en: 'Paperback Edition • ₹799 with Free Delivery • 3D View & Direct WhatsApp Order' },
     services: { hi: 'सभी 20 बीमारियों का संपूर्ण विवरण', en: 'Our Services • All 20 Medical Specializations' },
     process: { hi: 'ऑनलाइन परामर्श एवं प्रिस्क्रिप्शन प्रक्रिया', en: 'Consultation Process • 3 Simple Steps' },
     team: { hi: '10+ विशेषज्ञ डॉक्टरों की समर्पित टीम', en: 'Medical Team & Academic Faculty' },

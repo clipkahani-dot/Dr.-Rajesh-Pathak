@@ -48,7 +48,7 @@ export default function HomeDashboard({ setActiveTab }) {
   return (
     <div className="space-y-0">
 
-      {/* 1. Book Self — Paperback Showcase First As Website Opens */}
+      {/* 1. Book Shelf — Paperback Showcase First As Website Opens */}
       <BookShowcase onOpenStandalone={() => setActiveTab('books')} />
 
       {/* 2. Main Hero Panel */}

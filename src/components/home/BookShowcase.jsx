@@ -64,11 +64,11 @@ export default function BookShowcase({ isStandalone = false, onOpenStandalone })
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section Heading — "Book Self" (All in English as requested) */}
+        {/* Section Heading — "Book Shelf" (All in English as requested) */}
         <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9 space-y-2.5">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-300 border border-amber-400/45 tracking-widest uppercase shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>Book Self • Paperback Edition</span>
+            <span>Book Shelf • Paperback Edition</span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -128,7 +128,7 @@ export default function BookShowcase({ isStandalone = false, onOpenStandalone })
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-amber-300 border border-amber-400/30 transition cursor-pointer"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Open Book Self Panel (/book)</span>
+                <span>Open Book Shelf Panel (/book)</span>
               </button>
             )}
           </div>
@@ -214,8 +214,8 @@ export default function BookShowcase({ isStandalone = false, onOpenStandalone })
                 <button
                   type="button"
                   onClick={handleShare}
-                  title="Share Book Self link"
-                  aria-label="Share Book Self link"
+                  title="Share Book Shelf link"
+                  aria-label="Share Book Shelf link"
                   className="inline-flex items-center justify-center gap-1.5 p-3.5 bg-white/10 hover:bg-amber-400/20 text-amber-300 rounded-2xl border border-white/20 hover:border-amber-400/40 transition cursor-pointer"
                 >
                   {copiedKey === 'shared' ? (
