@@ -41,7 +41,7 @@ import {
   DOCTOR_TARGET
 } from '../../utils/constants'
 
-export default function HomeDashboard({ setActiveTab }) {
+export default function HomeDashboard({ setActiveTab, latestBlog = blogs[0] }) {
   // Top 8 featured diseases for quick overview on main panel
   const featuredDiseases = services.slice(0, 8)
 
@@ -360,46 +360,46 @@ export default function HomeDashboard({ setActiveTab }) {
           </div>
 
           {/* Featured Article Card */}
-          {blogs[0] && (
+          {latestBlog && (
             <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-100 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-5 rounded-2xl overflow-hidden aspect-[16/10] bg-gray-100 relative shadow-md">
                 <picture>
-                  <source srcSet={blogs[0].image} type="image/webp" />
+                  <source srcSet={latestBlog.image} type="image/webp" />
                   <img 
-                    src={blogs[0].imageJpg} 
-                    alt={blogs[0].titleHi} 
+                    src={latestBlog.imageJpg} 
+                    alt={latestBlog.titleHi} 
                     className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
                 </picture>
                 <div className="absolute top-3 left-3 bg-emerald-950/85 backdrop-blur-sm text-emerald-200 text-xs px-3 py-1 rounded-full font-bold">
-                  {blogs[0].category}
+                  {latestBlog.category}
                 </div>
               </div>
 
               <div className="lg:col-span-7 space-y-4">
                 <div className="text-xs text-gray-500 flex items-center gap-3">
-                  <span>{blogs[0].date}</span>
+                  <span>{latestBlog.date}</span>
                   <span>•</span>
-                  <span>{blogs[0].readTime}</span>
+                  <span>{latestBlog.readTime}</span>
                 </div>
 
                 <h4 className="text-xl sm:text-2xl font-bold text-gray-900 leading-snug">
-                  {blogs[0].titleHi}
+                  {latestBlog.titleHi}
                 </h4>
 
                 <div className="p-4 rounded-xl bg-emerald-50/80 border-l-4 border-emerald-600 text-sm text-emerald-900 font-medium italic">
-                  "{blogs[0].exactDoctorQuote}"
+                  "{latestBlog.exactDoctorQuote}"
                 </div>
 
                 <p className="text-xs sm:text-sm text-gray-600 line-clamp-2">
-                  {blogs[0].summary}
+                  {latestBlog.summary}
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => {
-                      setActiveTab('blogs', blogs[0].slug)
+                      setActiveTab('blogs', latestBlog.slug)
                       window.scrollTo({ top: 0, behavior: 'smooth' })
                     }}
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs sm:text-sm shadow-md transition"

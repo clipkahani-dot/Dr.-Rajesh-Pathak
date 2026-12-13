@@ -21,9 +21,23 @@ import {
 import { JOURNAL_META, JOURNAL_ARTICLES, SUBMISSION_GUIDELINES } from '../../data/journal'
 import { EMAIL, WHATSAPP_URL } from '../../utils/constants'
 
-export default function JournalSection({ setActiveTab }) {
+export default function JournalSection({ setActiveTab, liveJournalArticles = [] }) {
   const [activeView, setActiveView] = useState('issue') // 'issue' | 'guidelines' | 'editorial'
   const [copied, setCopied] = useState(false)
+
+  const mergedArticles = [
+    ...liveJournalArticles.map((a) => ({
+      id: a.id,
+      type: `${a.category} (Verified Paper)`,
+      pages: 'e-Ahead',
+      title: a.titleHi,
+      authors: a.authorRole ? `${a.author}, ${a.authorRole}` : a.author,
+      abstract: a.summary,
+      keywords: a.keywords?.length ? a.keywords : ['Clinical Paper', 'Homoeopathy'],
+      blogSlug: a.slug,
+    })),
+    ...JOURNAL_ARTICLES,
+  ]
   const [selectedReport, setSelectedReport] = useState(null)
 
   const handleCopyUrl = async () => {
@@ -121,13 +135,13 @@ export default function JournalSection({ setActiveTab }) {
                 {copied ? <Check className="w-4 h-4 text-amber-300" /> : <Link2 className="w-4 h-4 text-amber-300" />}
                 <span>{copied ? 'Journal Link Copied!' : 'Copy Direct Journal Link'}</span>
               </button>
-              <a
-                href={journalSubmitMailto}
+              <button
+                onClick={() => setActiveTab && setActiveTab('submit')}
                 className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold text-xs sm:text-sm shadow transition flex items-center justify-center gap-2"
               >
-                <Mail className="w-4 h-4" />
-                <span>Submit Your Article via Email</span>
-              </a>
+                <Send className="w-4 h-4" />
+                <span>Submit Article / Paper Online</span>
+              </button>
             </div>
           </div>
 
@@ -176,12 +190,12 @@ export default function JournalSection({ setActiveTab }) {
                 </h3>
               </div>
               <span className="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold self-start sm:self-center whitespace-nowrap">
-                {JOURNAL_ARTICLES.length} Peer-Reviewed Monographs
+                {mergedArticles.length} Peer-Reviewed Monographs
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-5">
-              {JOURNAL_ARTICLES.map((art, index) => (
+              {mergedArticles.map((art, index) => (
                 <article
                   key={art.id}
                   className="bg-white rounded-2xl border border-gray-200 hover:border-emerald-300 shadow-sm hover:shadow-md transition p-6 sm:p-7"

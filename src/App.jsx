@@ -24,6 +24,8 @@ const PrivacyPolicy = lazy(() => import('./components/home/PrivacyPolicy'))
 const BlogSection = lazy(() => import('./components/home/BlogSection'))
 const BookShowcase = lazy(() => import('./components/home/BookShowcase'))
 const JournalSection = lazy(() => import('./components/home/JournalSection'))
+const SubmitArticleSection = lazy(() => import('./components/home/SubmitArticleSection'))
+const AdminPanelSection = lazy(() => import('./components/home/AdminPanelSection'))
 
 
 const DEFAULT_PAGE_TITLE = 'Dr. Rajesh Pathak MD | Classical Homeopath in Surat'
@@ -42,22 +44,26 @@ const TAB_TO_PATH = {
   reviews: '/reviews',
   contact: '/contact',
   blogs: '/blogs',
+  submit: '/submit',
+  admin: '/admin',
   privacy: '/privacy',
 }
 
-function getBlogSlugFromLocation() {
+function getRawSlugFromLocation() {
   if (typeof window === 'undefined') return null
   const rawPath = window.location.pathname.replace(/\/+$/, '') || '/'
   if (rawPath.toLowerCase().startsWith('/blogs/')) {
-    const slug = rawPath.slice('/blogs/'.length).trim()
-    return blogs.find((b) => b.slug === slug)?.slug || null
+    return rawPath.slice('/blogs/'.length).trim() || null
   }
   const params = new URLSearchParams(window.location.search)
-  const qBlog = (params.get('blog') || '').trim()
-  if (qBlog) {
-    return blogs.find((b) => b.slug === qBlog)?.slug || null
-  }
-  return null
+  return (params.get('blog') || '').trim() || null
+}
+
+function getBlogSlugFromLocation(extraBlogs = []) {
+  const raw = getRawSlugFromLocation()
+  if (!raw) return null
+  const combined = [...extraBlogs, ...blogs]
+  return combined.find((b) => b.slug === raw)?.slug || raw
 }
 
 function getTabFromLocation() {
@@ -73,6 +79,12 @@ function getTabFromLocation() {
   if (path === '/journal' || path === '/e-journal' || path.startsWith('/journal/') || queryTab === 'journal') {
     return 'journal'
   }
+  if (path === '/submit' || path === '/submit-article' || queryTab === 'submit') {
+    return 'submit'
+  }
+  if (path === '/admin' || queryTab === 'admin') {
+    return 'admin'
+  }
   if (path === '/blogs' || path.startsWith('/blogs/') || params.has('blog')) {
     return 'blogs'
   }
@@ -85,7 +97,22 @@ function getTabFromLocation() {
 function App() {
   const [activeTab, setActiveTabState] = useState(getTabFromLocation)
   const [selectedBlogSlug, setSelectedBlogSlug] = useState(() => getBlogSlugFromLocation() || blogs[0]?.slug || '')
-  const [isDirectBlogArticle, setIsDirectBlogArticle] = useState(() => Boolean(getBlogSlugFromLocation()))
+  const [isDirectBlogArticle, setIsDirectBlogArticle] = useState(() => Boolean(getRawSlugFromLocation()))
+  const [liveArticles, setLiveArticles] = useState([])
+
+  useEffect(() => {
+    let cancelled = false
+    import('./services/articlesService').then(({ fetchPublishedArticles }) => {
+      fetchPublishedArticles().then((items) => {
+        if (!cancelled && items.length > 0) setLiveArticles(items)
+      })
+    })
+    return () => { cancelled = true }
+  }, [])
+
+  const liveBlogs = liveArticles.filter((a) => a.targetType !== 'journal')
+  const liveJournalArticles = liveArticles.filter((a) => a.targetType === 'journal')
+  const allBlogs = [...liveBlogs, ...blogs]
 
   const setActiveTab = (nextTab, blogSlug = null) => {
     const resolved = TAB_TO_PATH[nextTab] ? nextTab : 'home'
@@ -127,11 +154,15 @@ function App() {
   // Smooth scroll to top & sync document title + canonical URL when tab or blog changes
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
-    const activeBlog = blogs.find((b) => b.slug === selectedBlogSlug) || blogs[0]
+    const activeBlog = allBlogs.find((b) => b.slug === selectedBlogSlug) || allBlogs[0]
     if (activeTab === 'books') {
       document.title = BOOK_PAGE_TITLE
     } else if (activeTab === 'journal') {
       document.title = JOURNAL_PAGE_TITLE
+    } else if (activeTab === 'submit') {
+      document.title = 'Submit Blog / Research Paper | Dr. Rajesh Pathak MD'
+    } else if (activeTab === 'admin') {
+      document.title = 'Editor Verification Desk | Dr. Rajesh Pathak MD'
     } else if (activeTab === 'blogs' && activeBlog) {
       document.title = `${activeBlog.titleHi} | Dr. Rajesh Pathak MD`
     } else {
@@ -151,7 +182,7 @@ function App() {
         canonical.setAttribute('href', 'https://drrajeshpathak.com/')
       }
     }
-  }, [activeTab, selectedBlogSlug, isDirectBlogArticle])
+  }, [activeTab, selectedBlogSlug, isDirectBlogArticle, liveArticles.length])
 
   const tabTitles = {
     home: { hi: 'मुख्य मरीज पैनल (Home Panel)', en: 'Patient Dashboard' },
@@ -166,6 +197,8 @@ function App() {
 
     contact: { hi: 'सीधा संपर्क, क्लिनिक पता एवं अपॉइंटमेंट', en: 'Contact Us • Clinic Locations & Map' },
     blogs: { hi: 'Health Blogs (स्वास्थ्य संदेश)', en: 'Medical Articles & Health Insights • Direct Blog Portal' },
+    submit: { hi: 'Author & Contributor Desk', en: 'Submit Health Blog or Research Paper for Editorial Verification' },
+    admin: { hi: 'Editor Admin Panel', en: 'Verify, Edit & Publish Author Articles Live' },
     privacy: { hi: 'गोपनीयता नीति एवं मरीज डेटा सुरक्षा', en: 'Privacy Policy & Terms of Service' },
   }
 
@@ -223,7 +256,7 @@ function App() {
             >
               {/* 1. HOME TAB (The Main Patient Panel) */}
               {activeTab === 'home' && (
-                <HomeDashboard setActiveTab={setActiveTab} />
+                <HomeDashboard setActiveTab={setActiveTab} latestBlog={allBlogs[0]} />
               )}
 
               {/* 2. ABOUT TAB */}
@@ -274,6 +307,7 @@ function App() {
                   selectedSlug={selectedBlogSlug}
                   onSelectSlug={(slug) => setActiveTab('blogs', slug)}
                   isDirectArticle={isDirectBlogArticle}
+                  liveBlogs={liveBlogs}
                 />
               )}
 
@@ -284,10 +318,23 @@ function App() {
 
               {/* 11. RESEARCH JOURNAL TAB */}
               {activeTab === 'journal' && (
-                <JournalSection setActiveTab={setActiveTab} />
+                <JournalSection
+                  setActiveTab={setActiveTab}
+                  liveJournalArticles={liveJournalArticles}
+                />
               )}
 
-              {/* 12. PRIVACY POLICY TAB */}
+              {/* 12. AUTHOR SUBMIT ARTICLE TAB */}
+              {activeTab === 'submit' && (
+                <SubmitArticleSection setActiveTab={setActiveTab} />
+              )}
+
+              {/* 13. EDITOR ADMIN PANEL TAB */}
+              {activeTab === 'admin' && (
+                <AdminPanelSection setActiveTab={setActiveTab} />
+              )}
+
+              {/* 14. PRIVACY POLICY TAB */}
               {activeTab === 'privacy' && (
                 <PrivacyPolicy setActiveTab={setActiveTab} />
               )}

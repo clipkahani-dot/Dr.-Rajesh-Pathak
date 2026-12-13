@@ -89,6 +89,25 @@ function directRouteStaticMetaPlugin() {
         imageAlt: `${JOURNAL_META.title} - Monthly e-Journal`,
         ogType: 'website',
       })
+
+      // 4. /submit & /admin routes
+      writeRouteHtml('submit', {
+        title: 'Submit Blog or Research Paper | Dr. Rajesh Pathak MD',
+        description: 'Authors & homoeopathic physicians can submit health blogs or research articles for editorial review.',
+        url: `${siteOrigin}/submit`,
+        imageUrl: `${siteOrigin}/images/doctor/dr-rajesh-pathak-portrait.jpg`,
+        imageAlt: 'Submit Article - Dr. Rajesh Pathak MD',
+        ogType: 'website',
+      })
+
+      writeRouteHtml('admin', {
+        title: 'Editor Verification Desk | Dr. Rajesh Pathak MD',
+        description: 'Authorized editorial panel to verify, edit, and publish submitted articles.',
+        url: `${siteOrigin}/admin`,
+        imageUrl: `${siteOrigin}/images/doctor/dr-rajesh-pathak-portrait.jpg`,
+        imageAlt: 'Editor Desk - Dr. Rajesh Pathak MD',
+        ogType: 'website',
+      })
     },
   }
 }
@@ -105,7 +124,8 @@ export default defineConfig({
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
           'vendor-framer': ['framer-motion'],
-          'vendor-icons': ['lucide-react']
+          'vendor-icons': ['lucide-react'],
+          'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore']
         }
       }
     }

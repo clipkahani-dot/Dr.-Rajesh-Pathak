@@ -15,7 +15,8 @@ import {
   ShieldCheck,
   Stethoscope,
   Link2,
-  Check
+  Check,
+  PenLine
 } from 'lucide-react'
 
 import { blogs } from '../../data/blogs'
@@ -27,12 +28,13 @@ import {
   PHONE_PRIMARY_DISPLAY 
 } from '../../utils/constants'
 
-export default function BlogSection({ setActiveTab, selectedSlug, onSelectSlug, isDirectArticle = false }) {
-  // Currently active/selected blog (syncs with URL slug /blogs/<slug>)
-  const [localSlug, setLocalSlug] = useState(selectedSlug || blogs[0]?.slug)
+export default function BlogSection({ setActiveTab, selectedSlug, onSelectSlug, isDirectArticle = false, liveBlogs = [] }) {
+  // Merge live admin-verified Firestore blogs ahead of static bundled blogs
+  const allBlogs = [...liveBlogs, ...blogs]
+  const [localSlug, setLocalSlug] = useState(selectedSlug || allBlogs[0]?.slug)
   const [copiedSlug, setCopiedSlug] = useState(null)
   const activeSlug = selectedSlug || localSlug
-  const selectedBlog = blogs.find((b) => b.slug === activeSlug) || blogs[0]
+  const selectedBlog = allBlogs.find((b) => b.slug === activeSlug) || allBlogs[0]
 
   const getDirectBlogUrl = (blog) => `https://drrajeshpathak.com/blogs/${blog.slug}`
 
@@ -79,10 +81,20 @@ export default function BlogSection({ setActiveTab, selectedSlug, onSelectSlug, 
               जानिए जटिल और पुरानी बीमारियों के स्थायी समाधान, सही खान-पान और शास्त्रीय होम्योपैथी के वैज्ञानिक सिद्धांत।
             </p>
 
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                onClick={() => setActiveTab && setActiveTab('submit')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-bold shadow-sm transition"
+              >
+                <PenLine className="w-3.5 h-3.5" />
+                <span>अपना लेख भेजें (Submit Blog / Article)</span>
+              </button>
+            </div>
+
             {/* Multi-Blog Selector Tabs */}
-            {blogs.length > 1 && (
-              <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6">
-                {blogs.map((b) => {
+            {allBlogs.length > 1 && (
+              <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+                {allBlogs.map((b) => {
                   const isActive = selectedBlog.id === b.id
                   return (
                     <button
@@ -324,14 +336,14 @@ export default function BlogSection({ setActiveTab, selectedSlug, onSelectSlug, 
         )}
 
         {/* Other Articles Section (Cards Grid) */}
-        {blogs.length > 1 && (
+        {allBlogs.length > 1 && (
           <div className="max-w-4xl mx-auto mb-12">
             <h3 className="text-xl font-bold text-gray-900 font-hindi mb-6 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-emerald-700" />
               <span>अन्य स्वास्थ्य लेख (Other Health Articles):</span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {blogs.map((b) => (
+              {allBlogs.map((b) => (
                 <div
                   key={b.id}
                   onClick={() => handleSelectBlog(b)}

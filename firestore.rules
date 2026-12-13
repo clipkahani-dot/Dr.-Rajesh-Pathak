@@ -1,0 +1,333 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: articles
+    // Document ID: Auto-generated Firestore ID
+    // Written by: src/services/articlesService.js
+    //   - Public contributors (SubmitArticleSection.jsx -> submitAuthorArticle(..., 'pending'))
+    //   - Verified Editor Admin (AdminPanelSection.jsx -> submitAuthorArticle / updateArticleAsAdmin / updateArticleStatusAsAdmin / deleteArticleAsAdmin)
+    //
+    // Fields (public-safe content only; PII isolated in private_contact subcollection):
+    //   - targetType: string (required, 'blog' | 'journal')
+    //   - slug: string (required, 3..120 chars)
+    //   - title: string (required, 3..300 chars)
+    //   - titleHi: string (optional, 0..300 chars)
+    //   - titleEn: string (optional, 0..300 chars)
+    //   - category: string (required, 1..120 chars)
+    //   - authorName: string (required, 2..120 chars)
+    //   - authorQualification: string (optional, 0..160 chars)
+    //   - authorCity: string (optional, 0..120 chars)
+    //   - summary: string (required, 6..2000 chars)
+    //   - exactQuote: string (optional, 0..1000 chars)
+    //   - bodyText: string (required, 11..40000 chars)
+    //   - keywords: list<string> (optional, max 15 items, each 1..60 chars)
+    //   - imageUrl: string (optional, max 500000 chars; '', https://, http://, /images/, or raster data:image/*;base64,)
+    //   - status: string (required, 'pending' | 'published' | 'rejected'; public create restricted to 'pending')
+    //   - verifiedBy: string (optional on update, 0..160 chars; public create restricted to '')
+    //   - createdAt: timestamp (required, immutable, must equal request.time on create)
+    //   - publishedAt: timestamp | null (optional, must be null on public create)
+    //   - updatedAt: timestamp (optional, added on editor updates)
+    //
+    // Subcollection: articles/{articleId}/private_contact/{contactId}
+    // Document ID: 'meta'
+    // Read by: fetchAllArticlesForAdmin() only (authorized editor)
+    // Fields:
+    //   - authorEmail: string (required, 5..160 chars, valid email)
+    //   - authorPhone: string (optional, 0..30 chars)
+    //   - createdAt: timestamp (required, immutable, must equal request.time on create)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the caller is the verified authorized editor
+    function isAuthorizedEditor() {
+      return isAuthenticated() &&
+             request.auth.token.email_verified == true &&
+             request.auth.token.email == 'drrajesh81pathak@gmail.com';
+    }
+
+    // Check if caller owns a resource by userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify UID hasn't been tampered with on create (standard library helper)
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure UID field is not modified on update (standard library helper)
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate email format (length-bounded before regex)
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() > 4 &&
+             email.size() <= 160 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate image URL or compressed raster data URL (blocks javascript: and SVG XSS payloads)
+    function isValidImageUrl(url) {
+      return url is string &&
+             url.size() <= 500000 &&
+             (
+               url == '' ||
+               (url.size() >= 8 && url[0:8] == 'https://') ||
+               (url.size() >= 7 && url[0:7] == 'http://') ||
+               (url.size() >= 8 && url[0:8] == '/images/') ||
+               (url.size() >= 23 && url[0:23] == 'data:image/jpeg;base64,') ||
+               (url.size() >= 22 && url[0:22] == 'data:image/png;base64,') ||
+               (url.size() >= 23 && url[0:23] == 'data:image/webp;base64,')
+             );
+    }
+
+    // Validate single keyword element if present at index
+    function isValidKeywordItem(listData, idx) {
+      return listData.size() <= idx ||
+             (listData[idx] is string &&
+              listData[idx].size() > 0 &&
+              listData[idx].size() <= 60);
+    }
+
+    // Validate keywords list (max 15 non-empty strings, each <= 60 chars)
+    function isValidKeywordsList(listData) {
+      return listData is list &&
+             listData.size() <= 15 &&
+             isValidKeywordItem(listData, 0) &&
+             isValidKeywordItem(listData, 1) &&
+             isValidKeywordItem(listData, 2) &&
+             isValidKeywordItem(listData, 3) &&
+             isValidKeywordItem(listData, 4) &&
+             isValidKeywordItem(listData, 5) &&
+             isValidKeywordItem(listData, 6) &&
+             isValidKeywordItem(listData, 7) &&
+             isValidKeywordItem(listData, 8) &&
+             isValidKeywordItem(listData, 9) &&
+             isValidKeywordItem(listData, 10) &&
+             isValidKeywordItem(listData, 11) &&
+             isValidKeywordItem(listData, 12) &&
+             isValidKeywordItem(listData, 13) &&
+             isValidKeywordItem(listData, 14);
+    }
+
+    // ===============================================================
+    // Domain Validators: Articles
+    // ===============================================================
+
+    function requiredArticleFields() {
+      return [
+        'targetType',
+        'slug',
+        'title',
+        'category',
+        'authorName',
+        'summary',
+        'bodyText',
+        'status',
+        'createdAt'
+      ];
+    }
+
+    function allowedArticleCreateFields() {
+      return [
+        'targetType',
+        'slug',
+        'title',
+        'titleHi',
+        'titleEn',
+        'category',
+        'authorName',
+        'authorQualification',
+        'authorCity',
+        'summary',
+        'exactQuote',
+        'bodyText',
+        'keywords',
+        'imageUrl',
+        'status',
+        'verifiedBy',
+        'createdAt',
+        'publishedAt'
+      ];
+    }
+
+    function allowedArticleUpdateFields() {
+      return [
+        'targetType',
+        'slug',
+        'title',
+        'titleHi',
+        'titleEn',
+        'category',
+        'authorName',
+        'authorQualification',
+        'authorCity',
+        'summary',
+        'exactQuote',
+        'bodyText',
+        'keywords',
+        'imageUrl',
+        'status',
+        'verifiedBy',
+        'createdAt',
+        'publishedAt',
+        'updatedAt'
+      ];
+    }
+
+    // Core schema & type/bounds validator (MUST be called in both create and update)
+    function isValidArticleData(data) {
+      return hasRequiredFields(requiredArticleFields()) &&
+             data.targetType is string &&
+             data.targetType in ['blog', 'journal'] &&
+             data.slug is string &&
+             data.slug.size() > 2 &&
+             data.slug.size() <= 120 &&
+             data.title is string &&
+             data.title.size() > 2 &&
+             data.title.size() <= 300 &&
+             (!('titleHi' in data) || (data.titleHi is string && data.titleHi.size() <= 300)) &&
+             (!('titleEn' in data) || (data.titleEn is string && data.titleEn.size() <= 300)) &&
+             data.category is string &&
+             data.category.size() > 0 &&
+             data.category.size() <= 120 &&
+             data.authorName is string &&
+             data.authorName.size() > 1 &&
+             data.authorName.size() <= 120 &&
+             (!('authorQualification' in data) || (data.authorQualification is string && data.authorQualification.size() <= 160)) &&
+             (!('authorCity' in data) || (data.authorCity is string && data.authorCity.size() <= 120)) &&
+             data.summary is string &&
+             data.summary.size() > 5 &&
+             data.summary.size() <= 2000 &&
+             (!('exactQuote' in data) || (data.exactQuote is string && data.exactQuote.size() <= 1000)) &&
+             data.bodyText is string &&
+             data.bodyText.size() > 10 &&
+             data.bodyText.size() <= 40000 &&
+             (!('keywords' in data) || isValidKeywordsList(data.keywords)) &&
+             (!('imageUrl' in data) || isValidImageUrl(data.imageUrl)) &&
+             data.status is string &&
+             data.status in ['pending', 'published', 'rejected'] &&
+             (!('verifiedBy' in data) || (data.verifiedBy is string && data.verifiedBy.size() <= 160)) &&
+             data.createdAt is timestamp &&
+             (!('publishedAt' in data) || data.publishedAt == null || data.publishedAt is timestamp) &&
+             (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // Domain Validator: Private Contributor Contact Subcollection
+    function isValidPrivateContactData(data) {
+      return hasOnlyAllowedFields(['authorEmail', 'authorPhone', 'createdAt']) &&
+             hasRequiredFields(['authorEmail', 'createdAt']) &&
+             isValidEmail(data.authorEmail) &&
+             (!('authorPhone' in data) || (data.authorPhone is string && data.authorPhone.size() <= 30)) &&
+             data.createdAt is timestamp;
+    }
+
+    // Strict anti-spoofing invariants for public contributor submissions
+    function isValidPublicArticleCreate(data) {
+      return data.status == 'pending' &&
+             'verifiedBy' in data &&
+             data.verifiedBy == '' &&
+             'publishedAt' in data &&
+             data.publishedAt == null &&
+             data.createdAt == request.time;
+    }
+
+    // Direct publishing invariants when the verified editor creates an article in AdminPanelSection
+    function isValidEditorArticleCreate(data) {
+      return data.createdAt == request.time &&
+             data.status in ['pending', 'published'] &&
+             (
+               (data.status == 'pending' &&
+                'verifiedBy' in data && data.verifiedBy == '' &&
+                'publishedAt' in data && data.publishedAt == null) ||
+               (data.status == 'published' &&
+                'verifiedBy' in data && data.verifiedBy is string && data.verifiedBy.size() > 0 &&
+                'publishedAt' in data && data.publishedAt == request.time)
+             );
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /articles/{articleId} {
+      // Public can read published articles (get & list where status == 'published').
+      // Authorized editor can read all articles (pending, published, rejected).
+      allow read: if resource.data.status == 'published' || isAuthorizedEditor();
+
+      // Public contributors can submit pending articles only;
+      // Verified editor can also publish directly from the Admin Panel.
+      allow create: if hasOnlyAllowedFields(allowedArticleCreateFields()) &&
+                       isValidArticleData(request.resource.data) &&
+                       (
+                         isValidPublicArticleCreate(request.resource.data) ||
+                         (isAuthorizedEditor() && isValidEditorArticleCreate(request.resource.data))
+                       );
+
+      // Only the verified editor can edit, verify, publish, or reject articles.
+      // Full schema & bounds validation is re-applied and createdAt remains immutable.
+      allow update: if isAuthorizedEditor() &&
+                       hasOnlyAllowedFields(allowedArticleUpdateFields()) &&
+                       isValidArticleData(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['createdAt']);
+
+      // Only the verified editor can delete articles.
+      allow delete: if isAuthorizedEditor();
+
+      // Private contributor contact info (PII) isolated from public article reads.
+      match /private_contact/{contactId} {
+        allow read: if isAuthorizedEditor();
+
+        allow create: if contactId == 'meta' &&
+                         exists(/databases/$(database)/documents/articles/$(articleId)) &&
+                         isValidPrivateContactData(request.resource.data) &&
+                         request.resource.data.createdAt == request.time;
+
+        allow update: if isAuthorizedEditor() &&
+                         contactId == 'meta' &&
+                         isValidPrivateContactData(request.resource.data) &&
+                         areImmutableFieldsUnchanged(['createdAt']);
+
+        allow delete: if isAuthorizedEditor();
+      }
+    }
+
+    // Default deny-all fallback for all other collections and paths.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -34,7 +34,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
     { id: 'about', nameEn: 'About Doctor', nameHi: 'परिचय' },
     { id: 'services', nameEn: '20 Diseases', nameHi: '20 बीमारियां' },
     { id: 'books', nameEn: 'Book Shelf', nameHi: 'Paperback' },
-    { id: 'journal', nameEn: 'Research Journal of Homoeopathy (RJH)', nameHi: 'Monthly e-Journal' },
+    { id: 'journal', nameEn: 'Research Journal of Homoeopathy', nameHi: 'Monthly e-Journal' },
     { id: 'blogs', nameEn: 'Health Blogs', nameHi: 'स्वास्थ्य संदेश' },
     { id: 'process', nameEn: 'Process', nameHi: 'प्रक्रिया' },
     { id: 'team', nameEn: 'Doctor Team', nameHi: 'टीम' },
@@ -127,7 +127,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
 
           {/* Desktop Navigation Tabs (Visible on 1280px+ screens cleanly without clipping) */}
-          <div className="hidden xl:flex items-center gap-0.5 2xl:gap-1 bg-gray-50/90 p-1 rounded-2xl border border-gray-100 flex-shrink-0">
+          <div className="hidden xl:flex items-center gap-0.5 bg-gray-50/90 p-1 rounded-2xl border border-gray-100 flex-shrink-0">
             {navTabs.map((tab) => {
               const isActive = activeTab === tab.id
               return (
@@ -141,8 +141,8 @@ export default function Navbar({ activeTab, setActiveTab }) {
                       : 'text-gray-700 hover:text-emerald-800 hover:bg-emerald-50/70'
                   }`}
                 >
-                  <span className="font-bold text-[10px] 2xl:text-[11.5px] whitespace-nowrap">{tab.nameEn}</span>
-                  <span className={`text-[8px] 2xl:text-[9.5px] font-hindi whitespace-nowrap ${isActive ? 'text-emerald-100' : 'text-gray-400'}`}>
+                  <span className="font-bold text-[9.5px] 2xl:text-[11px] whitespace-nowrap">{tab.nameEn}</span>
+                  <span className={`text-[8px] 2xl:text-[9px] font-hindi whitespace-nowrap ${isActive ? 'text-emerald-100' : 'text-gray-400'}`}>
                     ({tab.nameHi})
                   </span>
                 </button>
