@@ -28,7 +28,7 @@ const JournalSection = lazy(() => import('./components/home/JournalSection'))
 
 const DEFAULT_PAGE_TITLE = 'Dr. Rajesh Pathak MD | Classical Homeopath in Surat'
 const BOOK_PAGE_TITLE = 'Homoeopathic Rx On Single Symptom (Vol. 1) | Dr. Rajesh Pathak MD'
-const JOURNAL_PAGE_TITLE = 'Research Journal of Homoeopathy (Monthly e-Journal) | Dr. Rajesh Pathak MD'
+const JOURNAL_PAGE_TITLE = 'Research Journal of Homoeopathy (RJH) — Monthly e-Journal | Dr. Rajesh Pathak MD'
 
 const TAB_TO_PATH = {
   home: '/',

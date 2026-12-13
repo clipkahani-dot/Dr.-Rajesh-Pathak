@@ -345,7 +345,7 @@ export default function HomeDashboard({ setActiveTab }) {
                 }}
                 className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1.5 transition"
               >
-                Research Journal of Homoeopathy <ArrowRight className="w-3.5 h-3.5" />
+                Research Journal of Homoeopathy (RJH) <ArrowRight className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => {

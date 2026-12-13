@@ -34,7 +34,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
     { id: 'about', nameEn: 'About Doctor', nameHi: 'परिचय' },
     { id: 'services', nameEn: '20 Diseases', nameHi: '20 बीमारियां' },
     { id: 'books', nameEn: 'Book Shelf', nameHi: 'Paperback' },
-    { id: 'journal', nameEn: 'Research Journal of Homoeopathy', nameHi: 'Monthly e-Journal' },
+    { id: 'journal', nameEn: 'Research Journal of Homoeopathy (RJH)', nameHi: 'Monthly e-Journal' },
     { id: 'blogs', nameEn: 'Health Blogs', nameHi: 'स्वास्थ्य संदेश' },
     { id: 'process', nameEn: 'Process', nameHi: 'प्रक्रिया' },
     { id: 'team', nameEn: 'Doctor Team', nameHi: 'टीम' },
