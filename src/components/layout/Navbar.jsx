@@ -34,7 +34,8 @@ export default function Navbar({ activeTab, setActiveTab }) {
     { id: 'about', nameEn: 'About Doctor', nameHi: 'परिचय' },
     { id: 'services', nameEn: '20 Diseases', nameHi: '20 बीमारियां' },
     { id: 'books', nameEn: 'Book Shelf', nameHi: 'Paperback' },
-    { id: 'blogs', nameEn: 'Health Blogs', nameHi: 'स्वास्थ्य ब्लॉग' },
+    { id: 'journal', nameEn: 'Research Journal', nameHi: 'Monthly e-Journal' },
+    { id: 'blogs', nameEn: 'Arogya Sandesh', nameHi: 'स्वास्थ्य ब्लॉग' },
     { id: 'process', nameEn: 'Process', nameHi: 'प्रक्रिया' },
     { id: 'team', nameEn: 'Doctor Team', nameHi: 'टीम' },
     { id: 'gallery', nameEn: 'Certificates', nameHi: 'प्रमाण पत्र' },
@@ -126,7 +127,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
 
 
           {/* Desktop Navigation Tabs (Visible on 1280px+ screens cleanly without clipping) */}
-          <div className="hidden xl:flex items-center gap-0.5 2xl:gap-1 bg-gray-50/90 p-1 2xl:p-1.5 rounded-2xl border border-gray-100 flex-shrink-0">
+          <div className="hidden xl:flex items-center gap-0.5 2xl:gap-1 bg-gray-50/90 p-1 rounded-2xl border border-gray-100 flex-shrink-0">
             {navTabs.map((tab) => {
               const isActive = activeTab === tab.id
               return (
@@ -134,14 +135,14 @@ export default function Navbar({ activeTab, setActiveTab }) {
                   key={tab.id}
                   type="button"
                   onClick={() => handleTabClick(tab.id)}
-                  className={`px-1.5 2xl:px-2 py-1 rounded-xl text-xs font-semibold transition-all duration-200 flex flex-col items-center leading-tight cursor-pointer ${
+                  className={`px-1 2xl:px-1.5 py-1 rounded-xl text-xs font-semibold transition-all duration-200 flex flex-col items-center leading-tight cursor-pointer ${
                     isActive
                       ? 'bg-emerald-700 text-white shadow-sm scale-105'
                       : 'text-gray-700 hover:text-emerald-800 hover:bg-emerald-50/70'
                   }`}
                 >
-                  <span className="font-bold text-[10.5px] 2xl:text-[12px] whitespace-nowrap">{tab.nameEn}</span>
-                  <span className={`text-[8.5px] 2xl:text-[10px] font-hindi whitespace-nowrap ${isActive ? 'text-emerald-100' : 'text-gray-400'}`}>
+                  <span className="font-bold text-[10px] 2xl:text-[11.5px] whitespace-nowrap">{tab.nameEn}</span>
+                  <span className={`text-[8px] 2xl:text-[9.5px] font-hindi whitespace-nowrap ${isActive ? 'text-emerald-100' : 'text-gray-400'}`}>
                     ({tab.nameHi})
                   </span>
                 </button>

@@ -337,15 +337,26 @@ export default function HomeDashboard({ setActiveTab }) {
                 डॉ. राजेश पाठक का विशेष लेख
               </h3>
             </div>
-            <button
-              onClick={() => {
-                setActiveTab('blogs')
-                window.scrollTo({ top: 0, behavior: 'smooth' })
-              }}
-              className="text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1.5 self-start sm:self-auto"
-            >
-              सभी स्वास्थ्य लेख देखें <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+              <button
+                onClick={() => {
+                  setActiveTab('journal')
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                className="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1.5 transition"
+              >
+                Research Journal (e-Journal) <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                onClick={() => {
+                  setActiveTab('blogs')
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                className="text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-900 flex items-center gap-1.5"
+              >
+                सभी स्वास्थ्य लेख देखें <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Featured Article Card */}
@@ -388,7 +399,7 @@ export default function HomeDashboard({ setActiveTab }) {
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => {
-                      setActiveTab('blogs')
+                      setActiveTab('blogs', blogs[0].slug)
                       window.scrollTo({ top: 0, behavior: 'smooth' })
                     }}
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs sm:text-sm shadow-md transition"

@@ -7,6 +7,7 @@ import Footer from './components/layout/Footer'
 import WhatsAppFloat from './components/layout/WhatsAppFloat'
 
 import HomeDashboard from './components/home/HomeDashboard'
+import { blogs } from './data/blogs'
 
 // Code-split other tabs on demand for instant mobile load speed
 const AboutDoctor = lazy(() => import('./components/home/AboutDoctor'))
@@ -22,15 +23,18 @@ const ContactSection = lazy(() => import('./components/home/ContactSection'))
 const PrivacyPolicy = lazy(() => import('./components/home/PrivacyPolicy'))
 const BlogSection = lazy(() => import('./components/home/BlogSection'))
 const BookShowcase = lazy(() => import('./components/home/BookShowcase'))
+const JournalSection = lazy(() => import('./components/home/JournalSection'))
 
 
 const DEFAULT_PAGE_TITLE = 'Dr. Rajesh Pathak MD | Classical Homeopath in Surat'
 const BOOK_PAGE_TITLE = 'Homoeopathic Rx On Single Symptom (Vol. 1) | Dr. Rajesh Pathak MD'
+const JOURNAL_PAGE_TITLE = 'Research Journal of Homoeopathy (Monthly e-Journal) | Dr. Rajesh Pathak MD'
 
 const TAB_TO_PATH = {
   home: '/',
   about: '/about',
   books: '/book',
+  journal: '/journal',
   services: '/services',
   process: '/process',
   team: '/team',
@@ -39,6 +43,21 @@ const TAB_TO_PATH = {
   contact: '/contact',
   blogs: '/blogs',
   privacy: '/privacy',
+}
+
+function getBlogSlugFromLocation() {
+  if (typeof window === 'undefined') return null
+  const rawPath = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (rawPath.toLowerCase().startsWith('/blogs/')) {
+    const slug = rawPath.slice('/blogs/'.length).trim()
+    return blogs.find((b) => b.slug === slug)?.slug || null
+  }
+  const params = new URLSearchParams(window.location.search)
+  const qBlog = (params.get('blog') || '').trim()
+  if (qBlog) {
+    return blogs.find((b) => b.slug === qBlog)?.slug || null
+  }
+  return null
 }
 
 function getTabFromLocation() {
@@ -51,6 +70,12 @@ function getTabFromLocation() {
   if (path === '/book' || path === '/books' || params.has('book') || queryTab === 'book' || queryTab === 'books' || hash === 'book' || hash === 'books') {
     return 'books'
   }
+  if (path === '/journal' || path === '/e-journal' || path.startsWith('/journal/') || queryTab === 'journal') {
+    return 'journal'
+  }
+  if (path === '/blogs' || path.startsWith('/blogs/') || params.has('blog')) {
+    return 'blogs'
+  }
   const matched = Object.entries(TAB_TO_PATH).find(([, route]) => route === path)
   if (matched) return matched[0]
   if (queryTab && TAB_TO_PATH[queryTab]) return queryTab
@@ -59,10 +84,25 @@ function getTabFromLocation() {
 
 function App() {
   const [activeTab, setActiveTabState] = useState(getTabFromLocation)
+  const [selectedBlogSlug, setSelectedBlogSlug] = useState(() => getBlogSlugFromLocation() || blogs[0]?.slug || '')
+  const [isDirectBlogArticle, setIsDirectBlogArticle] = useState(() => Boolean(getBlogSlugFromLocation()))
 
-  const setActiveTab = (nextTab) => {
+  const setActiveTab = (nextTab, blogSlug = null) => {
     const resolved = TAB_TO_PATH[nextTab] ? nextTab : 'home'
     setActiveTabState(resolved)
+    if (resolved === 'blogs') {
+      const targetSlug = blogSlug || blogs[0]?.slug || ''
+      setSelectedBlogSlug(targetSlug)
+      setIsDirectBlogArticle(Boolean(blogSlug))
+      if (typeof window !== 'undefined') {
+        const targetPath = blogSlug ? `/blogs/${targetSlug}` : '/blogs'
+        if (window.location.pathname !== targetPath || window.location.search || window.location.hash) {
+          window.history.pushState({ tab: 'blogs', slug: targetSlug }, '', targetPath)
+        }
+      }
+      return
+    }
+    setIsDirectBlogArticle(false)
     if (typeof window !== 'undefined') {
       const targetPath = TAB_TO_PATH[resolved] || '/'
       if (window.location.pathname !== targetPath || window.location.search || window.location.hash) {
@@ -74,26 +114,50 @@ function App() {
   // Sync browser back/forward buttons
   useEffect(() => {
     const onPopState = () => {
-      setActiveTabState(getTabFromLocation())
+      const nextTab = getTabFromLocation()
+      const nextSlug = getBlogSlugFromLocation()
+      setActiveTabState(nextTab)
+      setSelectedBlogSlug(nextSlug || blogs[0]?.slug || '')
+      setIsDirectBlogArticle(Boolean(nextSlug))
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
-  // Smooth scroll to top & sync document title + canonical URL when tab changes
+  // Smooth scroll to top & sync document title + canonical URL when tab or blog changes
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
-    document.title = activeTab === 'books' ? BOOK_PAGE_TITLE : DEFAULT_PAGE_TITLE
+    const activeBlog = blogs.find((b) => b.slug === selectedBlogSlug) || blogs[0]
+    if (activeTab === 'books') {
+      document.title = BOOK_PAGE_TITLE
+    } else if (activeTab === 'journal') {
+      document.title = JOURNAL_PAGE_TITLE
+    } else if (activeTab === 'blogs' && activeBlog) {
+      document.title = `${activeBlog.titleHi} | Dr. Rajesh Pathak MD`
+    } else {
+      document.title = DEFAULT_PAGE_TITLE
+    }
     const canonical = document.querySelector('link[rel="canonical"]')
     if (canonical) {
-      canonical.setAttribute('href', activeTab === 'books' ? 'https://drrajeshpathak.com/book' : 'https://drrajeshpathak.com/')
+      if (activeTab === 'books') {
+        canonical.setAttribute('href', 'https://drrajeshpathak.com/book')
+      } else if (activeTab === 'journal') {
+        canonical.setAttribute('href', 'https://drrajeshpathak.com/journal')
+      } else if (activeTab === 'blogs' && isDirectBlogArticle && activeBlog) {
+        canonical.setAttribute('href', `https://drrajeshpathak.com/blogs/${activeBlog.slug}`)
+      } else if (activeTab === 'blogs') {
+        canonical.setAttribute('href', 'https://drrajeshpathak.com/blogs')
+      } else {
+        canonical.setAttribute('href', 'https://drrajeshpathak.com/')
+      }
     }
-  }, [activeTab])
+  }, [activeTab, selectedBlogSlug, isDirectBlogArticle])
 
   const tabTitles = {
     home: { hi: 'मुख्य मरीज पैनल (Home Panel)', en: 'Patient Dashboard' },
     about: { hi: 'डॉ. राजेश पाठक परिचय, अस्पताल एवं योग्यता', en: 'About Us • Doctor Profile & Clinic' },
     books: { hi: 'Book Shelf • Homoeopathic Rx on Single Symptom (Vol. 1)', en: 'Paperback Edition • ₹799 with Free Delivery • 3D View & Direct WhatsApp Order' },
+    journal: { hi: 'Research Journal of Homoeopathy', en: 'Monthly e-Journal • Clinical Research, Organon Studies & Case Monographs' },
     services: { hi: 'सभी 20 बीमारियों का संपूर्ण विवरण', en: 'Our Services • All 20 Medical Specializations' },
     process: { hi: 'ऑनलाइन परामर्श एवं प्रिस्क्रिप्शन प्रक्रिया', en: 'Consultation Process • 3 Simple Steps' },
     team: { hi: '10+ विशेषज्ञ डॉक्टरों की समर्पित टीम', en: 'Medical Team & Academic Faculty' },
@@ -101,7 +165,7 @@ function App() {
     reviews: { hi: 'मरीजों की संतुष्टि एवं 4.9★ Google समीक्षाएं', en: 'Patient Reviews & Experiences (4.9★)' },
 
     contact: { hi: 'सीधा संपर्क, क्लिनिक पता एवं अपॉइंटमेंट', en: 'Contact Us • Clinic Locations & Map' },
-    blogs: { hi: 'स्वास्थ्य एवं होम्योपैथी ब्लॉग (Health Blogs)', en: 'Medical Articles & Health Insights' },
+    blogs: { hi: 'आरोग्य संदेश — स्वास्थ्य एवं होम्योपैथी ब्लॉग (Arogya Sandesh)', en: 'Medical Articles & Health Insights • Direct Blog Portal' },
     privacy: { hi: 'गोपनीयता नीति एवं मरीज डेटा सुरक्षा', en: 'Privacy Policy & Terms of Service' },
   }
 
@@ -205,7 +269,12 @@ function App() {
 
               {/* 9. BLOGS TAB */}
               {activeTab === 'blogs' && (
-                <BlogSection setActiveTab={setActiveTab} />
+                <BlogSection
+                  setActiveTab={setActiveTab}
+                  selectedSlug={selectedBlogSlug}
+                  onSelectSlug={(slug) => setActiveTab('blogs', slug)}
+                  isDirectArticle={isDirectBlogArticle}
+                />
               )}
 
               {/* 10. BOOK TAB */}
@@ -213,7 +282,12 @@ function App() {
                 <BookShowcase isStandalone />
               )}
 
-              {/* 11. PRIVACY POLICY TAB */}
+              {/* 11. RESEARCH JOURNAL TAB */}
+              {activeTab === 'journal' && (
+                <JournalSection setActiveTab={setActiveTab} />
+              )}
+
+              {/* 12. PRIVACY POLICY TAB */}
               {activeTab === 'privacy' && (
                 <PrivacyPolicy setActiveTab={setActiveTab} />
               )}

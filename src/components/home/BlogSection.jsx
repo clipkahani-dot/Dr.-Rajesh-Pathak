@@ -13,7 +13,9 @@ import {
   ArrowRight, 
   HeartPulse,
   ShieldCheck,
-  Stethoscope
+  Stethoscope,
+  Link2,
+  Check
 } from 'lucide-react'
 
 import { blogs } from '../../data/blogs'
@@ -25,65 +27,100 @@ import {
   PHONE_PRIMARY_DISPLAY 
 } from '../../utils/constants'
 
-export default function BlogSection({ setActiveTab }) {
-  // Currently active/selected blog (default to latest)
-  const [selectedBlog, setSelectedBlog] = useState(blogs[0])
+export default function BlogSection({ setActiveTab, selectedSlug, onSelectSlug, isDirectArticle = false }) {
+  // Currently active/selected blog (syncs with URL slug /blogs/<slug>)
+  const [localSlug, setLocalSlug] = useState(selectedSlug || blogs[0]?.slug)
+  const [copiedSlug, setCopiedSlug] = useState(null)
+  const activeSlug = selectedSlug || localSlug
+  const selectedBlog = blogs.find((b) => b.slug === activeSlug) || blogs[0]
+
+  const getDirectBlogUrl = (blog) => `https://drrajeshpathak.com/blogs/${blog.slug}`
 
   const handleShareWhatsApp = (blog) => {
-    const text = `*${blog.titleHi}*\n\nलेखक: ${blog.author}\n\n👉 ब्लॉग पढ़ें: https://drrajeshpathak.com/\n\n"${blog.exactDoctorQuote}"`
+    const blogUrl = getDirectBlogUrl(blog)
+    const text = `*${blog.titleHi}*\n\nलेखक: ${blog.author}\n\n👉 ब्लॉग पढ़ें: ${blogUrl}\n\n"${blog.exactDoctorQuote}"`
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
   }
 
+  const handleCopyBlogLink = async (blog) => {
+    const blogUrl = getDirectBlogUrl(blog)
+    try {
+      await navigator.clipboard.writeText(blogUrl)
+      setCopiedSlug(blog.slug)
+      setTimeout(() => setCopiedSlug(null), 2200)
+    } catch {
+      window.prompt('ब्लॉग लिंक कॉपी करें:', blogUrl)
+    }
+  }
+
   const handleSelectBlog = (blog) => {
-    setSelectedBlog(blog)
-    window.scrollTo({ top: 150, behavior: 'smooth' })
+    setLocalSlug(blog.slug)
+    if (onSelectSlug) {
+      onSelectSlug(blog.slug)
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
-    <section className="py-12 bg-gradient-to-b from-gray-50 via-white to-gray-50 min-h-screen">
+    <section className="py-8 sm:py-10 bg-gradient-to-b from-gray-50 via-white to-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 mb-3 shadow-sm">
-            <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
-            <span>स्वास्थ्य एवं होम्योपैथी ब्लॉग श्रृंखला • डॉ. राजेश पाठक</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-gray-900 font-hindi tracking-tight">
-            चिकित्सीय मार्गदर्शन एवं स्वास्थ्य लेख
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-gray-600 font-hindi">
-            जानिए जटिल और पुरानी बीमारियों के स्थायी समाधान, सही खान-पान और शास्त्रीय होम्योपैथी के वैज्ञानिक सिद्धांत।
-          </p>
-
-          {/* Multi-Blog Selector Tabs */}
-          {blogs.length > 1 && (
-            <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6">
-              {blogs.map((b) => {
-                const isActive = selectedBlog.id === b.id
-                return (
-                  <button
-                    key={b.id}
-                    onClick={() => handleSelectBlog(b)}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold font-hindi transition-all duration-200 flex items-center gap-2 shadow-sm ${
-                      isActive
-                        ? 'bg-emerald-700 text-white shadow-emerald-700/25 scale-105 ring-2 ring-emerald-500'
-                        : 'bg-white text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200'
-                    }`}
-                  >
-                    <HeartPulse className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-300' : 'text-emerald-600'}`} />
-                    <span>{b.category}</span>
-                    {b.isNew && (
-                      <span className="px-1.5 py-0.5 text-[10px] bg-amber-400 text-amber-950 rounded font-bold uppercase tracking-wider">
-                        नया
-                      </span>
-                    )}
-                  </button>
-                )
-              })}
+        {/* Section Header (Compact when opened via direct article URL so article starts immediately) */}
+        {!isDirectArticle ? (
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 mb-3 shadow-sm">
+              <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
+              <span>स्वास्थ्य एवं होम्योपैथी ब्लॉग श्रृंखला • डॉ. राजेश पाठक</span>
             </div>
-          )}
-        </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-gray-900 font-hindi tracking-tight">
+              चिकित्सीय मार्गदर्शन एवं स्वास्थ्य लेख
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-gray-600 font-hindi">
+              जानिए जटिल और पुरानी बीमारियों के स्थायी समाधान, सही खान-पान और शास्त्रीय होम्योपैथी के वैज्ञानिक सिद्धांत।
+            </p>
+
+            {/* Multi-Blog Selector Tabs */}
+            {blogs.length > 1 && (
+              <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+                {blogs.map((b) => {
+                  const isActive = selectedBlog.id === b.id
+                  return (
+                    <button
+                      key={b.id}
+                      onClick={() => handleSelectBlog(b)}
+                      className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold font-hindi transition-all duration-200 flex items-center gap-2 shadow-sm ${
+                        isActive
+                          ? 'bg-emerald-700 text-white shadow-emerald-700/25 scale-105 ring-2 ring-emerald-500'
+                          : 'bg-white text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 border border-gray-200'
+                      }`}
+                    >
+                      <HeartPulse className={`w-3.5 h-3.5 ${isActive ? 'text-emerald-300' : 'text-emerald-600'}`} />
+                      <span>{b.category}</span>
+                      {b.isNew && (
+                        <span className="px-1.5 py-0.5 text-[10px] bg-amber-400 text-amber-950 rounded font-bold uppercase tracking-wider">
+                          नया
+                        </span>
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="max-w-4xl mx-auto mb-5 flex flex-wrap items-center justify-between gap-2 text-xs font-hindi">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+              <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
+              <span>प्रत्यक्ष ब्लॉग लेख (Direct Article View)</span>
+            </span>
+            <button
+              onClick={() => setActiveTab && setActiveTab('blogs')}
+              className="text-emerald-700 hover:text-emerald-900 font-bold underline underline-offset-2"
+            >
+              सभी स्वास्थ्य ब्लॉग देखें →
+            </button>
+          </div>
+        )}
 
         {/* Main Article Card (Detailed Reading View) */}
         {selectedBlog && (
@@ -126,15 +163,25 @@ export default function BlogSection({ setActiveTab }) {
                   </span>
                 </div>
 
-                {/* Share Button */}
-                <button
-                  onClick={() => handleShareWhatsApp(selectedBlog)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition shadow-sm border border-emerald-200"
-                  title="WhatsApp पर शेयर करें"
-                >
-                  <Share2 className="w-3.5 h-3.5" />
-                  <span>WhatsApp पर शेयर करें</span>
-                </button>
+                {/* Share & Copy Link Buttons */}
+                <div className="flex items-center gap-2 flex-wrap">
+                  <button
+                    onClick={() => handleCopyBlogLink(selectedBlog)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-bold transition shadow-sm border border-gray-200"
+                    title="डायरेक्ट ब्लॉग लिंक कॉपी करें"
+                  >
+                    {copiedSlug === selectedBlog.slug ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Link2 className="w-3.5 h-3.5" />}
+                    <span>{copiedSlug === selectedBlog.slug ? 'लिंक कॉपी हो गया!' : 'लिंक कॉपी करें'}</span>
+                  </button>
+                  <button
+                    onClick={() => handleShareWhatsApp(selectedBlog)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition shadow-sm border border-emerald-200"
+                    title="WhatsApp पर शेयर करें"
+                  >
+                    <Share2 className="w-3.5 h-3.5" />
+                    <span>WhatsApp पर शेयर करें</span>
+                  </button>
+                </div>
               </div>
 
               {/* Main Article Title */}
