@@ -188,7 +188,7 @@ export const SUBMISSION_GUIDELINES = [
   },
   {
     step: '4',
-    title: 'Direct Submission Channels',
-    desc: 'Email manuscripts in Word (.docx) or PDF format to drrajesh81pathak@gmail.com or coordinate directly via Official Editorial WhatsApp (+91 91069 47508).',
+    title: 'Direct Email Submission',
+    desc: 'Submit your research manuscript or clinical case report in Word (.docx) or PDF format directly via email to drrajesh81pathak@gmail.com.',
   },
 ]

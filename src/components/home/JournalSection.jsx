@@ -45,9 +45,11 @@ export default function JournalSection({ setActiveTab }) {
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
   }
 
-  const journalSubmitWhatsApp =
-    `https://wa.me/919106947508?text=${encodeURIComponent(
-      'नमस्ते Dr. Rajesh Pathak जी, मैं Research Journal of Homoeopathy (Monthly e-Journal) के लिए अपना रिसर्च पेपर / केस स्टडी भेजना चाहता/चाहती हूँ।'
+  const journalSubmitMailto =
+    `mailto:${EMAIL}?subject=${encodeURIComponent(
+      'Article Submission — Research Journal of Homoeopathy (RJH)'
+    )}&body=${encodeURIComponent(
+      'Respected Dr. Rajesh Pathak,\n\nPlease find attached my research article / clinical case study for review and publication in Research Journal of Homoeopathy (RJH).\n\nAuthor Name:\nQualification / Designation:\nArticle Title:\nContact Number:\n'
     )}`
 
   return (
@@ -120,13 +122,11 @@ export default function JournalSection({ setActiveTab }) {
                 <span>{copied ? 'Journal Link Copied!' : 'Copy Direct Journal Link'}</span>
               </button>
               <a
-                href={journalSubmitWhatsApp}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={journalSubmitMailto}
                 className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold text-xs sm:text-sm shadow transition flex items-center justify-center gap-2"
               >
-                <Send className="w-4 h-4" />
-                <span>Submit Research Paper</span>
+                <Mail className="w-4 h-4" />
+                <span>Submit Your Article via Email</span>
               </a>
             </div>
           </div>
@@ -296,13 +296,11 @@ export default function JournalSection({ setActiveTab }) {
                 </a>
               </div>
               <a
-                href={journalSubmitWhatsApp}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={journalSubmitMailto}
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition"
               >
-                <MessageCircle className="w-4 h-4" />
-                <span>Submit Manuscript via WhatsApp</span>
+                <Mail className="w-4 h-4" />
+                <span>Submit Your Article via Email</span>
               </a>
             </div>
           </div>
