@@ -215,7 +215,7 @@ export default function JournalSection({ setActiveTab }) {
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition"
                       >
                         <BookOpenCheck className="w-4 h-4" />
-                        <span>Read Full Clinical Article (Arogya Sandesh)</span>
+                        <span>Read Full Clinical Article (Health Blogs)</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     )}
@@ -337,7 +337,7 @@ export default function JournalSection({ setActiveTab }) {
               onClick={() => setActiveTab && setActiveTab('blogs')}
               className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 transition"
             >
-              Read Arogya Sandesh Blogs →
+              Read Health Blogs (स्वास्थ्य संदेश) →
             </button>
           </div>
         </div>

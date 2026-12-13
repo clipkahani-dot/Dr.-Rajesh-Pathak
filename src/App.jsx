@@ -165,7 +165,7 @@ function App() {
     reviews: { hi: 'मरीजों की संतुष्टि एवं 4.9★ Google समीक्षाएं', en: 'Patient Reviews & Experiences (4.9★)' },
 
     contact: { hi: 'सीधा संपर्क, क्लिनिक पता एवं अपॉइंटमेंट', en: 'Contact Us • Clinic Locations & Map' },
-    blogs: { hi: 'आरोग्य संदेश — स्वास्थ्य एवं होम्योपैथी ब्लॉग (Arogya Sandesh)', en: 'Medical Articles & Health Insights • Direct Blog Portal' },
+    blogs: { hi: 'Health Blogs (स्वास्थ्य संदेश)', en: 'Medical Articles & Health Insights • Direct Blog Portal' },
     privacy: { hi: 'गोपनीयता नीति एवं मरीज डेटा सुरक्षा', en: 'Privacy Policy & Terms of Service' },
   }
 

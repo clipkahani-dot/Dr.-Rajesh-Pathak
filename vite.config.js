@@ -71,7 +71,7 @@ function directRouteStaticMetaPlugin() {
       const latest = blogs[0]
       if (latest) {
         writeRouteHtml('blogs', {
-          title: 'Arogya Sandesh — Health Blogs | Dr. Rajesh Pathak MD Homoeopath',
+          title: 'Health Blogs (स्वास्थ्य संदेश) | Dr. Rajesh Pathak MD Homoeopath',
           description: latest.summary,
           url: `${siteOrigin}/blogs`,
           imageUrl: `${siteOrigin}${latest.imageJpg}`,
