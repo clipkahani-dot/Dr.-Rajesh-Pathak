@@ -29,7 +29,7 @@ const AdminPanelSection = lazy(() => import('./components/home/AdminPanelSection
 
 
 const DEFAULT_PAGE_TITLE = 'Dr. Rajesh Pathak MD | Classical Homeopath in Surat'
-const BOOK_PAGE_TITLE = 'Homoeopathic Rx On Single Symptom (Vol. 1) | Dr. Rajesh Pathak MD'
+const BOOK_PAGE_TITLE = 'Official Book Shelf (Vol. 1, 2 & 3) | Dr. Rajesh Pathak MD'
 const JOURNAL_PAGE_TITLE = 'Research Journal of Homoeopathy (RJH) — Monthly e-Journal | Dr. Rajesh Pathak MD'
 
 const TAB_TO_PATH = {
@@ -187,7 +187,7 @@ function App() {
   const tabTitles = {
     home: { hi: 'मुख्य मरीज पैनल (Home Panel)', en: 'Patient Dashboard' },
     about: { hi: 'डॉ. राजेश पाठक परिचय, अस्पताल एवं योग्यता', en: 'About Us • Doctor Profile & Clinic' },
-    books: { hi: 'Book Shelf • Homoeopathic Rx on Single Symptom (Vol. 1)', en: 'Paperback Edition • ₹799 with Free Delivery • 3D View & Direct WhatsApp Order' },
+    books: { hi: 'Book Shelf • Clinical Desk Reference Series (Vol. 1, 2 & 3)', en: 'Official ISBN Paperback Editions • 3D 360° View & Direct WhatsApp Order' },
     journal: { hi: 'Research Journal of Homoeopathy', en: 'Monthly e-Journal • Clinical Research, Organon Studies & Case Monographs' },
     services: { hi: 'सभी 20 बीमारियों का संपूर्ण विवरण', en: 'Our Services • All 20 Medical Specializations' },
     process: { hi: 'ऑनलाइन परामर्श एवं प्रिस्क्रिप्शन प्रक्रिया', en: 'Consultation Process • 3 Simple Steps' },
